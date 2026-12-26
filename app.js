@@ -13,6 +13,17 @@
 
   const faqItems = Array.from(document.querySelectorAll('.faq-item'));
 
+  // Smooth fade-in reveal for crisp full-res Hero layers (no ugly strip decoding)
+  document.querySelectorAll('.hero-layer img').forEach((img) => {
+    const show = () => img.classList.add('is-ready');
+    if (img.complete && img.naturalWidth > 0) {
+      show();
+    } else {
+      img.addEventListener('load', show, { once: true });
+      img.addEventListener('error', show, { once: true });
+    }
+  });
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 

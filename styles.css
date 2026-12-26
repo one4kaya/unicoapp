@@ -298,6 +298,18 @@ button {
   padding: clamp(86px, 9.5svh, 108px) 24px 0;
   overflow: clip;
   isolation: isolate;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 24%, #FCEFE7 0%, rgba(252, 239, 231, 0) 70%),
+    linear-gradient(180deg, #F4DDD3 0%, #F9E9E2 48%, #FFFBF9 100%);
+}
+
+/* Smooth fade-in masks progressive top-to-bottom strip decoding */
+.hero-layer img {
+  opacity: 0;
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-layer img.is-ready {
+  opacity: 1;
 }
 
 .hero-layer {
@@ -1481,6 +1493,6 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .editorial-card { opacity: 1; transform: none; transition: none; }
+  .editorial-card, .hero-layer img { opacity: 1; transform: none; transition: none; }
   .hero-layer, .hero-phone-stage { transform: none !important; }
 }
