@@ -13,8 +13,10 @@
   <meta property="og:description" content="Офлайн-сканер составов косметики INCI для Android. Наведите камеру на этикетку, проверьте компоненты под вашу кожу и найдите конфликты в уходе без интернета и регистрации." />
   <meta property="og:image" content="https://unico.website/assets/app/unico-icon-512.png" />
   <link rel="icon" type="image/png" href="./assets/app/unico-icon-round.png" />
-  <link rel="preload" as="image" href="./assets/layers/hero-sky.webp" fetchpriority="high" />
-  <link rel="preload" as="image" href="./assets/layers/hero-clouds.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/layers/hero-sky-mobile.webp" media="(max-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/layers/hero-sky.webp" media="(min-width: 769px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/layers/hero-clouds-mobile.webp" media="(max-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/layers/hero-clouds.webp" media="(min-width: 769px)" fetchpriority="high" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">
   {
@@ -112,7 +114,10 @@
          ================================================================ -->
     <section class="hero" id="top" aria-label="Главный экран Unico">
       <div class="hero-layer hero-layer--sky" data-depth="0.2" aria-hidden="true">
-        <img src="./assets/layers/hero-sky.webp" alt="" width="2560" height="1440" fetchpriority="high" decoding="sync" />
+        <picture>
+          <source media="(max-width: 768px)" srcset="./assets/layers/hero-sky-mobile.webp" type="image/webp" />
+          <img src="./assets/layers/hero-sky.webp" alt="" width="2560" height="1440" fetchpriority="high" decoding="sync" />
+        </picture>
       </div>
 
       <div class="hero-copy">
@@ -172,7 +177,10 @@
 
       <!-- Foreground Clouds & Botanicals IN FRONT OF the lower edge of the phone! -->
       <div class="hero-layer hero-layer--clouds" data-depth="0.55" aria-hidden="true">
-        <img src="./assets/layers/hero-clouds.webp" alt="" width="2560" height="1440" />
+        <picture>
+          <source media="(max-width: 768px)" srcset="./assets/layers/hero-clouds-mobile.webp" type="image/webp" />
+          <img src="./assets/layers/hero-clouds.webp" alt="" width="2560" height="1440" />
+        </picture>
       </div>
       <div class="hero-layer hero-layer--top-left" data-depth="1.1" aria-hidden="true">
         <img src="./assets/layers/hero-top-left.webp" alt="" width="614" height="432" />
@@ -181,10 +189,16 @@
         <img src="./assets/layers/hero-top-right.webp" alt="" width="614" height="460" />
       </div>
       <div class="hero-layer hero-layer--bot-left" data-depth="1.4" aria-hidden="true">
-        <img src="./assets/layers/hero-botanicals-left.webp" alt="" width="1126" height="979" />
+        <picture>
+          <source media="(max-width: 768px)" srcset="./assets/layers/hero-botanicals-left-mobile.webp" type="image/webp" />
+          <img src="./assets/layers/hero-botanicals-left.webp" alt="" width="1126" height="979" />
+        </picture>
       </div>
       <div class="hero-layer hero-layer--bot-right" data-depth="1.4" aria-hidden="true">
-        <img src="./assets/layers/hero-botanicals-right.webp" alt="" width="1126" height="979" />
+        <picture>
+          <source media="(max-width: 768px)" srcset="./assets/layers/hero-botanicals-right-mobile.webp" type="image/webp" />
+          <img src="./assets/layers/hero-botanicals-right.webp" alt="" width="1126" height="979" />
+        </picture>
       </div>
       <div class="hero-seam-blend" aria-hidden="true"></div>
     </section>
