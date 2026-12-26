@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFBF9" />
+  <title>Unico — офлайн-сканер составов косметики и совместимости ухода</title>
+  <meta name="description" content="Офлайн-сканер составов косметики INCI для Android. Наведите камеру на этикетку, проверьте компоненты под вашу кожу и найдите конфликты в уходе без интернета и регистрации." />
+  <link rel="canonical" href="https://unico.website/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://unico.website/" />
+  <meta property="og:title" content="Unico — офлайн-сканер составов косметики и совместимости ухода" />
+  <meta property="og:description" content="Офлайн-сканер составов косметики INCI для Android. Наведите камеру на этикетку, проверьте компоненты под вашу кожу и найдите конфликты в уходе без интернета и регистрации." />
+  <meta property="og:image" content="https://unico.website/assets/app/unico-icon-512.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/app/unico-icon.svg" />
+  <link rel="preload" as="image" href="./assets/layers/hero-sky.webp" />
+  <link rel="preload" as="image" href="./assets/layers/hero-clouds.webp" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Vively",
+        "url": "https://unico.website/",
+        "logo": "https://unico.website/assets/app/unico-icon-512.png"
+      },
+      {
+        "@type": "WebSite",
+        "name": "Unico",
+        "url": "https://unico.website/",
+        "inLanguage": "ru"
+      },
+      {
+        "@type": "MobileApplication",
+        "name": "Unico",
+        "operatingSystem": "Android",
+        "applicationCategory": "HealthApplication",
+        "inLanguage": "ru",
+        "description": "Офлайн-сканер составов косметики с локальной базой 30 000+ веществ INCI и проверкой конфликтов между средствами ухода.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "RUB"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Работает ли сканер косметики Unico без интернета?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да. Распознавание этикетки камерой и вся база на 30 000+ косметических компонентов (INCI) хранятся прямо на телефоне. Приложение работает в магазине даже при слабой связи или в авиарежиме."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Отправляются ли фото и составы на сервер?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. В Unico нет аккаунтов, облачных серверов и сторонней аналитики. Камера обрабатывает текст локально на устройстве, а сохранённые средства остаются только в памяти вашего телефона."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как работает проверка конфликтов между средствами ухода?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Приложение сверяет активы нового средства с вашей полкой ухода и предупреждает о нежелательных сочетаниях, например кислот с ретинолом, чтобы вы могли разнести их по разным вечерам."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Можно ли вставить состав текстом с маркетплейса?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да. Если вы выбираете косметику онлайн, скопируйте список ингредиентов с карточки товара и вставьте его в Unico. Приложение разберёт состав точно так же, как по камере."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#top" aria-label="Unico — на главную">
+        <img class="brand-icon" src="./assets/app/unico-icon.svg" alt="" width="34" height="34" />
+        <span class="brand-name" translate="no">Unico</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="#manifesto" data-i18n="nav_features">Возможности</a>
+        <a class="nav-link" href="#faq" data-i18n="nav_faq">Вопросы</a>
+        <a class="nav-link" href="#closing-download" data-i18n="nav_download">Скачать</a>
+        <a class="nav-link" href="./privacy/" data-i18n="nav_privacy">Политика</a>
+        <button class="nav-lang" id="lang-toggle" type="button" aria-label="Переключить язык на английский">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ================================================================
+         SECTION 1: HERO (Phone sinks naturally INTO the foreground clouds!)
+         Z-order: sky (1) -> phone (4) -> front clouds (6) -> jasmine (8) -> copy (12)
+         ================================================================ -->
+    <section class="hero" id="top" aria-label="Главный экран Unico">
+      <div class="hero-layer hero-layer--sky" data-depth="0.2" aria-hidden="true">
+        <img src="./assets/layers/hero-sky.webp" alt="" width="2560" height="1440" />
+      </div>
+
+      <div class="hero-copy">
+        <h1 class="hero-title" data-i18n="hero_title">Узнайте состав косметики за&nbsp;секунду</h1>
+        <p class="hero-subtitle" data-i18n="hero_sub">
+          Наведите камеру на&nbsp;этикетку, проверьте компоненты под&nbsp;вашу кожу и&nbsp;найдите конфликты в&nbsp;уходе. Работает полностью без&nbsp;интернета.
+        </p>
+
+        <div class="download-row" id="download">
+          <a class="btn btn--primary" href="#rustore-soon" data-store="rustore">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m8 12l4 4l4-4m-4 4V4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            <span data-i18n="btn_rustore">Скачать в RuStore</span>
+          </a>
+
+          <button class="btn btn--muted" type="button" disabled aria-disabled="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9.029 4.285l10 6c1.295.777 1.295 2.653 0 3.43l-10 6C7.696 20.515 6 19.555 6 18V6c0-1.555 1.696-2.515 3.029-1.715" />
+            </svg>
+            <span data-i18n="btn_gp">Google Play · Скоро</span>
+          </button>
+
+          <a class="btn btn--secondary" href="#apk-soon" data-store="apk">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9m-6-6l6 6m-6-6v4a2 2 0 0 0 2 2h4M9 15l3 3l3-3m-3 3v-6" />
+            </svg>
+            <span data-i18n="btn_apk">Скачать .apk</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Light, Airy Hero Phone tucked BEHIND foreground clouds & jasmine -->
+      <div class="hero-phone-stage" id="hero-phone-stage">
+        <div class="hero-phone-chassis" aria-label="Интерфейс сканера Unico">
+          <span class="chassis-dot" aria-hidden="true"></span>
+          <div class="chassis-screen">
+            <div class="hero-cam-view">
+              <img
+                src="./assets/app/serum-hero.webp"
+                alt="Флакон сыворотки в камере офлайн-сканера косметики Unico"
+                width="768"
+                height="1024"
+              />
+              <div class="hero-cam-reticle" aria-hidden="true">
+                <span class="rc tl"></span>
+                <span class="rc tr"></span>
+                <span class="rc bl"></span>
+                <span class="rc br"></span>
+              </div>
+              <div class="hero-cam-badge" data-i18n="hero_cam_badge">Распознано: 9&nbsp;компонентов</div>
+            </div>
+            <div class="hero-cam-cta" data-i18n="hero_cam_cta">Разобрать состав</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foreground Clouds & Botanicals IN FRONT OF the lower edge of the phone! -->
+      <div class="hero-layer hero-layer--clouds" data-depth="0.55" aria-hidden="true">
+        <img src="./assets/layers/hero-clouds.webp" alt="" width="2560" height="1440" />
+      </div>
+      <div class="hero-layer hero-layer--top-left" data-depth="1.1" aria-hidden="true">
+        <img src="./assets/layers/hero-top-left.webp" alt="" width="614" height="432" />
+      </div>
+      <div class="hero-layer hero-layer--top-right" data-depth="1.1" aria-hidden="true">
+        <img src="./assets/layers/hero-top-right.webp" alt="" width="614" height="460" />
+      </div>
+      <div class="hero-layer hero-layer--bot-left" data-depth="1.4" aria-hidden="true">
+        <img src="./assets/layers/hero-botanicals-left.webp" alt="" width="1126" height="979" />
+      </div>
+      <div class="hero-layer hero-layer--bot-right" data-depth="1.4" aria-hidden="true">
+        <img src="./assets/layers/hero-botanicals-right.webp" alt="" width="1126" height="979" />
+      </div>
+      <div class="hero-seam-blend" aria-hidden="true"></div>
+    </section>
+
+    <!-- ================================================================
+         CONTINUOUS SANCTUARY MID-WORLD: Manifesto + 3 Frosted Editorial Cards
+         ================================================================ -->
+    <div class="world-mid-band">
+      <div class="world-sticky-bg" aria-hidden="true">
+        <img class="world-mid-img" src="./assets/layers/page-world-mid.webp" alt="" width="2560" height="1440" />
+      </div>
+
+      <!-- Clean Editorial Manifesto (no stray thumbnail) -->
+      <section class="manifesto" id="manifesto" aria-labelledby="manifesto-heading">
+        <div class="manifesto-inner">
+          <h2 class="manifesto-title" id="manifesto-heading" data-i18n-html="manifesto_title">
+            Разбирайте состав косметики<br />до&nbsp;покупки у&nbsp;полки
+          </h2>
+          <p class="manifesto-sub" data-i18n-html="manifesto_sub">
+            Локальная база 30&nbsp;000+ веществ <span translate="no">INCI</span>, проверка совместимости ухода и&nbsp;личный стоп-лист без&nbsp;регистрации.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3 Large Frosted-Pearl Editorial Cards with Real Unico Screens -->
+      <section class="cards-section" id="features" aria-label="Возможности приложения Unico">
+        <div class="cards-stack">
+
+          <!-- Card 1: Ingredient Breakdown -->
+          <article class="editorial-card reveal-card">
+            <div class="card-copy">
+              <h3 class="card-title" data-i18n-html="c1_title">Понятный разбор состава&nbsp;<span translate="no">INCI</span></h3>
+              <p class="card-desc" data-i18n="c1_desc">
+                Unico считывает ингредиенты прямо с&nbsp;упаковки и&nbsp;объясняет их&nbsp;роль простыми словами. Вы&nbsp;сразу видите полезные активы, раздражители и&nbsp;вещества из&nbsp;личного стоп-листа.
+              </p>
+              <p class="card-meta" data-i18n="c1_meta">Офлайн-база на&nbsp;30&nbsp;000+ компонентов работает в&nbsp;магазине без&nbsp;связи</p>
+            </div>
+
+            <div class="card-showcase">
+              <div class="phone-visual-frame">
+                <img
+                  class="real-screen-img"
+                  src="./assets/app/store-result.webp"
+                  alt="Экран разбора состава косметического средства в приложении Unico"
+                  width="558"
+                  height="838"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Routine Conflicts -->
+          <article class="editorial-card editorial-card--reverse reveal-card">
+            <div class="card-showcase">
+              <div class="phone-visual-frame">
+                <img
+                  class="real-screen-img"
+                  src="./assets/app/store-conflicts.webp"
+                  alt="Экран проверки конфликтов между средствами ухода в Unico"
+                  width="558"
+                  height="838"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            <div class="card-copy">
+              <h3 class="card-title" data-i18n="c2_title">Защита от&nbsp;конфликтов в&nbsp;уходе</h3>
+              <p class="card-desc" data-i18n="c2_desc">
+                Приложение сверяет новое средство с&nbsp;вашей полкой и&nbsp;подсказывает, какие активы лучше разнести по&nbsp;утру и&nbsp;вечеру или&nbsp;чередовать по&nbsp;разным дням.
+              </p>
+              <p class="card-meta" data-i18n="c2_meta">Бережёт барьер кожи от&nbsp;перегруза кислотами, спиртами и&nbsp;ретинолом</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Side-by-Side Comparison -->
+          <article class="editorial-card reveal-card">
+            <div class="card-copy">
+              <h3 class="card-title" data-i18n="c3_title">Сравнение двух средств у&nbsp;полки</h3>
+              <p class="card-desc" data-i18n="c3_desc">
+                Отсканируйте две баночки подряд, чтобы увидеть различия в&nbsp;составе на&nbsp;одном экране и&nbsp;выбрать средство, которое мягче подходит именно вашей коже.
+              </p>
+              <p class="card-meta" data-i18n="c3_meta">Сохраняйте на&nbsp;полку только те&nbsp;баночки, которые реально подошли</p>
+            </div>
+
+            <div class="card-showcase">
+              <div class="phone-visual-frame">
+                <img
+                  class="real-screen-img"
+                  src="./assets/app/store-compare.webp"
+                  alt="Экран сравнения двух косметических средств по составу в Unico"
+                  width="558"
+                  height="838"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         CLOSING SUNRISE WORLD (Seamless overlap — zero hard line!)
+         ================================================================ -->
+    <div class="world-footer-band">
+      <div class="world-footer-bg" aria-hidden="true">
+        <img src="./assets/layers/page-world-footer.webp" alt="" width="2560" height="1440" loading="lazy" />
+      </div>
+
+      <!-- Final Download CTA -->
+      <section class="closing-section" id="closing-download" aria-labelledby="closing-heading">
+        <div class="closing-card">
+          <img class="closing-icon" src="./assets/app/unico-icon.svg" alt="Иконка приложения Unico" width="64" height="64" />
+          <h2 class="closing-title" id="closing-heading" data-i18n-html="closing_title">Проверьте состав косметики в&nbsp;<span translate="no">Unico</span></h2>
+          <p class="closing-sub" data-i18n="closing_sub">
+            Бесплатный офлайн-сканер составов без&nbsp;регистрации и&nbsp;рекламы. Скачайте приложение и&nbsp;соберите безопасный уход для&nbsp;своей кожи.
+          </p>
+
+          <div class="download-row">
+            <a class="btn btn--primary" href="#rustore-soon" data-store="rustore-footer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m8 12l4 4l4-4m-4 4V4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+              <span data-i18n="btn_rustore">Скачать в RuStore</span>
+            </a>
+
+            <button class="btn btn--muted" type="button" disabled aria-disabled="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9.029 4.285l10 6c1.295.777 1.295 2.653 0 3.43l-10 6C7.696 20.515 6 19.555 6 18V6c0-1.555 1.696-2.515 3.029-1.715" />
+              </svg>
+              <span data-i18n="btn_gp">Google Play · Скоро</span>
+            </button>
+
+            <a class="btn btn--secondary" href="#apk-soon" data-store="apk-footer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9m-6-6l6 6m-6-6v4a2 2 0 0 0 2 2h4M9 15l3 3l3-3m-3 3v-6" />
+              </svg>
+              <span data-i18n="btn_apk">Скачать .apk</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section (Smooth Interruptible Accordion) -->
+      <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+        <div class="faq-shell">
+          <h2 class="faq-title" id="faq-heading" data-i18n-html="faq_title">Частые вопросы о&nbsp;<span translate="no">Unico</span></h2>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
+                <span data-i18n="faq1_q">Работает&nbsp;ли сканер косметики Unico без&nbsp;интернета?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer" data-i18n-html="faq1_a">
+                    Да. Распознавание этикетки камерой и&nbsp;вся база на&nbsp;30&nbsp;000+ косметических компонентов (<span translate="no">INCI</span>) хранятся прямо на&nbsp;телефоне. Приложение работает в&nbsp;магазине даже при&nbsp;слабой связи или&nbsp;в&nbsp;авиарежиме.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+                <span data-i18n="faq2_q">Отправляются&nbsp;ли фото и&nbsp;составы на&nbsp;сервер?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer" data-i18n="faq2_a">
+                    Нет. В&nbsp;Unico нет аккаунтов, облачных серверов и&nbsp;сторонней аналитики. Камера обрабатывает текст локально на&nbsp;устройстве, а&nbsp;сохранённые средства остаются только в&nbsp;памяти вашего телефона.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+                <span data-i18n="faq3_q">Как работает проверка конфликтов между средствами ухода?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer" data-i18n="faq3_a">
+                    Приложение сверяет активы нового средства с&nbsp;вашей полкой ухода и&nbsp;предупреждает о&nbsp;нежелательных сочетаниях, например кислот с&nbsp;ретинолом, чтобы вы&nbsp;могли разнести их&nbsp;по&nbsp;разным вечерам.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+                <span data-i18n="faq4_q">Можно&nbsp;ли вставить состав текстом с&nbsp;маркетплейса?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer" data-i18n="faq4_a">
+                    Да. Если вы&nbsp;выбираете косметику онлайн, скопируйте список ингредиентов с&nbsp;карточки товара и&nbsp;вставьте его в&nbsp;Unico. Приложение разберёт состав точно так&nbsp;же, как по&nbsp;камере.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Floating Footer Card -->
+      <footer class="site-footer">
+        <div class="footer-card">
+          <div class="footer-top">
+            <div class="footer-brand-col">
+              <a class="footer-brand" href="#top" aria-label="Unico — наверх">
+                <img src="./assets/app/unico-icon.svg" alt="" width="38" height="38" class="footer-icon" />
+                <span class="footer-name" translate="no">Unico</span>
+              </a>
+              <p class="footer-tagline" data-i18n="footer_tag">
+                Офлайн-сканер составов косметики и&nbsp;совместимости ухода. Спокойный выбор без&nbsp;интернета и&nbsp;регистрации.
+              </p>
+            </div>
+
+            <div class="footer-col">
+              <h3 class="footer-col-title" data-i18n="f_col1">Разделы</h3>
+              <ul class="footer-col-list">
+                <li><a href="#manifesto" data-i18n="nav_features">Возможности</a></li>
+                <li><a href="#features" data-i18n="f_breakdown">Разбор и конфликты</a></li>
+                <li><a href="#faq" data-i18n="f_faq">Частые вопросы</a></li>
+                <li><a href="#closing-download" data-i18n="f_download">Скачать приложение</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h3 class="footer-col-title" data-i18n="f_col2">Загрузка и документы</h3>
+              <ul class="footer-col-list">
+                <li><a href="#rustore-soon">RuStore</a></li>
+                <li><a href="#apk-soon" data-i18n="f_apk">Прямой файл .apk</a></li>
+                <li><span class="footer-muted-item" data-i18n="btn_gp">Google Play · Скоро</span></li>
+                <li><a href="./privacy/" data-i18n="f_privacy">Политика конфиденциальности</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <p class="footer-copy" data-i18n-html="footer_copy">© 2026 <span translate="no">Unico</span>. Информационный справочник, не&nbsp;является медицинской рекомендацией.</p>
+            <span class="footer-vively-mark" translate="no">vively</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="baseBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB462"/>
+      <stop offset="34%" stop-color="#FF7868"/>
+      <stop offset="68%" stop-color="#EB3266"/>
+      <stop offset="100%" stop-color="#C81E52"/>
+    </linearGradient>
+    <radialGradient id="peachBalanced" cx="9%" cy="7%" r="76%" fx="6%" fy="6%">
+      <stop offset="0%" stop-color="#FFB864" stop-opacity="1"/>
+      <stop offset="38%" stop-color="#FF915C" stop-opacity="0.90"/>
+      <stop offset="70%" stop-color="#FF6878" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#F23B6B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="berryRightTop" cx="95%" cy="22%" r="58%">
+      <stop offset="0%" stop-color="#DE2258" stop-opacity="0.90"/>
+      <stop offset="52%" stop-color="#E92F64" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#E92F64" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="berryDeepPress" cx="97%" cy="95%" r="62%">
+      <stop offset="0%" stop-color="#B01544" stop-opacity="0.94"/>
+      <stop offset="46%" stop-color="#CF1E52" stop-opacity="0.68"/>
+      <stop offset="78%" stop-color="#E32D61" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#E83166" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bottomLeftRich" cx="10%" cy="96%" r="58%">
+      <stop offset="0%" stop-color="#F74C76" stop-opacity="0.88"/>
+      <stop offset="54%" stop-color="#FB6480" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#FB6480" stop-opacity="0"/>
+    </radialGradient>
+    <path id="starShape" d="
+      M 100,10
+      C 107,10 111,18 115,32
+      C 122,56 144,78 168,85
+      C 182,89 190,93 190,100
+      C 190,107 182,111 168,115
+      C 144,122 122,144 115,168
+      C 111,182 107,190 100,190
+      C 93,190 89,182 85,168
+      C 78,144 56,122 32,115
+      C 18,111 10,107 10,100
+      C 10,93 18,89 32,85
+      C 56,78 78,56 85,32
+      C 89,18 93,10 100,10 Z
+    "/>
+    <clipPath id="iconClip">
+      <rect width="1024" height="1024" rx="230" ry="230"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#iconClip)">
+  <g id="background">
+    <rect width="1024" height="1024" fill="url(#baseBg)"/>
+    <rect width="1024" height="1024" fill="url(#peachBalanced)"/>
+    <rect width="1024" height="1024" fill="url(#berryRightTop)"/>
+    <rect width="1024" height="1024" fill="url(#bottomLeftRich)"/>
+    <rect width="1024" height="1024" fill="url(#berryDeepPress)"/>
+  </g>
+  <g id="stars">
+    <!-- Главная центральная звезда (#FFF9F6, 100% непрозрачность) -->
+    <use href="#starShape" fill="#FFF9F6" transform="translate(226, 226) scale(2.86)"/>
+    <!-- Верхняя правая звезда-спутник: наклон +7° по часовой стрелке наружу, 85% непрозрачность -->
+    <g transform="translate(744, 280) rotate(7) scale(1.02) translate(-100, -100)">
+      <use href="#starShape" fill="#FFF9F6" fill-opacity="0.85"/>
+    </g>
+    <!-- Нижняя левая звезда-спутник: наклон -7° против часовой стрелки наружу, 85% непрозрачность -->
+    <g transform="translate(284, 724) rotate(-7) scale(1.02) translate(-100, -100)">
+      <use href="#starShape" fill="#FFF9F6" fill-opacity="0.85"/>
+    </g>
+  </g>
+  </g>
+</svg>
