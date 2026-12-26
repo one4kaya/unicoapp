@@ -13,8 +13,8 @@
   <meta property="og:description" content="Офлайн-сканер составов косметики INCI для Android. Наведите камеру на этикетку, проверьте компоненты под вашу кожу и найдите конфликты в уходе без интернета и регистрации." />
   <meta property="og:image" content="https://unico.website/assets/app/unico-icon-512.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/app/unico-icon.svg" />
-  <link rel="preload" as="image" href="./assets/layers/hero-sky.webp" />
-  <link rel="preload" as="image" href="./assets/layers/hero-clouds.webp" />
+  <link rel="preload" as="image" href="./assets/layers/hero-sky.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/layers/hero-clouds.webp" fetchpriority="high" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">
   {
@@ -113,7 +113,7 @@
          ================================================================ -->
     <section class="hero" id="top" aria-label="Главный экран Unico">
       <div class="hero-layer hero-layer--sky" data-depth="0.2" aria-hidden="true">
-        <img src="./assets/layers/hero-sky.webp" alt="" width="2560" height="1440" />
+        <img src="./assets/layers/hero-sky.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="sync" />
       </div>
 
       <div class="hero-copy">
