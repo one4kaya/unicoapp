@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/app/unico-icon.svg" alt="Unico logo" width="88" height="88" />
+<img src="./assets/app/unico-icon-round.png" alt="Unico logo" width="88" height="88" />
 
 # Unico
 
