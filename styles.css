@@ -1158,6 +1158,34 @@ button {
 }
 
 @media (max-width: 900px) {
+  /* Butter-smooth native mobile scroll: drop expensive GPU blur repaints on scroll while keeping full 2K image quality */
+  .site-header.is-scrolled,
+  .editorial-card,
+  .closing-card,
+  .faq-shell,
+  .footer-card,
+  .nav-link {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .site-header.is-scrolled {
+    background-color: rgba(255, 251, 249, 0.94);
+  }
+  .editorial-card,
+  .closing-card,
+  .faq-shell,
+  .footer-card {
+    background-color: rgba(255, 251, 249, 0.94);
+  }
+  .hero-layer,
+  .hero-phone-stage,
+  .world-mid-img,
+  .world-footer-bg img,
+  .phone-visual-frame {
+    will-change: auto;
+    transform: none !important;
+  }
+
   .hero {
     height: auto;
     min-height: 780px;

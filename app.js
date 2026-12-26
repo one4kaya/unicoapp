@@ -150,7 +150,9 @@
     }
 
     header.classList.toggle('is-scrolled', window.scrollY > 28);
-    applySceneTransforms(smoothScrollY);
+    if (finePointer && window.innerWidth > 900) {
+      applySceneTransforms(smoothScrollY);
+    }
 
     pointerX = lerp(pointerX, pointerTargetX, pointerAlpha);
     pointerY = lerp(pointerY, pointerTargetY, pointerAlpha);
