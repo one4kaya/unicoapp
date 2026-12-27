@@ -160,7 +160,7 @@
     if (finePointer && smoothScrollY < hero.offsetHeight * 0.95) {
       heroLayers.forEach((layer) => {
         const depth = parseFloat(layer.dataset.depth || '0.5');
-        const img = layer.firstElementChild;
+        const img = layer.querySelector('img');
         if (img) {
           img.style.transform = `translate3d(${(pointerX * 6 * depth).toFixed(1)}px, ${(pointerY * 4 * depth).toFixed(1)}px, 0)`;
         }
